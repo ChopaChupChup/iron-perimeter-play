@@ -3,50 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#18130e">
+<meta name="theme-color" content="#080403">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Workbench Warfare">
+<meta name="apple-mobile-web-app-title" content="Broodfall">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
-<title>WORKBENCH WARFARE</title>
+<title>BROODFALL</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{position:fixed;inset:0;width:100%;height:100%;margin:0;background:#18130e;color:#f4ecda;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font:600 14px "Segoe UI",Arial,sans-serif}
+html,body{position:fixed;inset:0;width:100%;height:100%;margin:0;background:#080403;color:#f4e6d6;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font:600 14px "Segoe UI",Arial,sans-serif}
 body{display:grid;place-items:stretch;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 canvas{display:block;width:100%;height:100%;min-width:0;min-height:0;touch-action:none;outline:none}
-main{position:fixed;inset:0;display:grid;place-items:center;padding:20px;z-index:20;
-  background:
-    radial-gradient(ellipse 64% 58% at 72% 24%,rgba(216,162,84,.22),transparent 68%),
-    radial-gradient(ellipse 56% 52% at 24% 80%,rgba(28,64,49,.36),transparent 70%),
-    #18130e}
-section{position:relative;width:min(90vw,480px);padding:34px 30px 28px;text-align:center;
-  background:linear-gradient(180deg,rgba(24,46,36,.95),rgba(17,33,26,.96));
-  border:1px solid rgba(216,178,90,.55);box-shadow:0 24px 60px rgba(0,0,0,.58),inset 0 1px 0 rgba(244,236,218,.12)}
-section::before,section::after{content:"";position:absolute;width:16px;height:16px;border-color:#e8c36b;border-style:solid;pointer-events:none}
-section::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
-section::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
-svg{display:block;margin:0 auto 14px;width:58px;height:58px}
-h1{font:900 clamp(26px,6.8vw,44px)/1.04 "Segoe UI",Arial,sans-serif;letter-spacing:.02em;margin:4px 0 22px;color:#f4ecda}
-h1 b{color:#e8c36b;font-weight:900}
-.meter{position:relative;height:10px;background:#101c16;border:1px solid rgba(216,178,90,.42);overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c89c42,#f0d080);transition:width .18s ease-out}
-.status{color:#e8c36b;font-size:12px;letter-spacing:.18em;margin:13px 0 4px;text-transform:uppercase}
-button{margin-top:16px;color:#18130e;background:#d8b25a;border:1px solid #f4ecda;padding:13px 26px;cursor:pointer;font-weight:800;letter-spacing:.06em}
-button:hover{background:#eccb78}
+main{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  padding:max(4vh,env(safe-area-inset-top)) 20px max(4vh,env(safe-area-inset-bottom));z-index:20;
+  background:#080403 url(poster.jpg) center/cover no-repeat}
+h1{margin:0;width:min(70vw,520px)}
+h1 img{display:block;width:100%;height:auto}
+section{width:min(88vw,520px);padding:14px 20px;text-align:center;background:rgba(0,0,0,.66)}
+.meter{position:relative;height:10px;background:#1a0e0a;border:1px solid #7a4630;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8400f,#ff9a3c);transition:width .18s ease-out}
+.status{color:#ffb27a;font-size:12px;letter-spacing:.18em;margin:11px 0 0;text-transform:uppercase}
+button{margin-top:14px;color:#120805;background:#ff9a3c;border:0;padding:13px 26px;cursor:pointer;font-weight:800;letter-spacing:.06em}
 </style>
 </head>
 <body>
-<canvas id="unity-canvas" tabindex="-1" aria-label="WORKBENCH WARFARE"></canvas>
-<main><section>
-<svg viewBox="0 0 120 120" aria-hidden="true">
-  <polygon points="60,10 104,35 104,85 60,110 16,85 16,35" fill="rgba(24,19,14,.55)" stroke="#d8b25a" stroke-width="5" stroke-linejoin="round"/>
-  <circle cx="60" cy="60" r="19" fill="none" stroke="#f4ecda" stroke-width="5.5"/>
-  <path d="M60 28v10M60 82v10M28 60h10M82 60h10M37 37l7 7M76 76l7 7M83 37l-7 7M44 76l-7 7" stroke="#e8c36b" stroke-width="5" stroke-linecap="round"/>
-</svg>
-<h1><b>WORKBENCH</b> WARFARE</h1>
+<canvas id="unity-canvas" tabindex="-1" aria-label="BROODFALL"></canvas>
+<main><h1><img src="logo.png" alt="BROODFALL"></h1><section>
 <div class="meter" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100"><i></i></div>
 <p class="status" role="status">LÄDT · 0 %</p>
 <button type="button" hidden>Erneut versuchen</button>
@@ -71,11 +56,11 @@ window.addEventListener('touchstart',unlockAudio,{passive:true});
 window.addEventListener('touchend',unlockAudio,{passive:true});
 const config={
  autoSyncPersistentDataPath:true,
- dataUrl:'Build/d6b3dccc4315bf269e84c010aa2904f6.data',
- frameworkUrl:'Build/2d77045cfbc699b4f662852eaaf4715c.framework.js',
- codeUrl:'Build/89c4ac034f39dbb9f3368ee69cd733ca.wasm',
+ dataUrl:'Build/f814ea72b2027dc7d69b6788b39a4883.data',
+ frameworkUrl:'Build/fc9c53e92917b94c7e0481b2a1193f89.framework.js',
+ codeUrl:'Build/f23273b60f1b45ae5da2514e2101d802.wasm',
  streamingAssetsUrl:'StreamingAssets',companyName:'ChopaChupChup',
- productName:'WORKBENCH WARFARE',productVersion:'0.0.1',
+ productName:'BROODFALL',productVersion:'0.0.1',
  devicePixelRatio:isIOS?Math.min(devicePixelRatio||1,1.5):Math.min(devicePixelRatio||1,1.65,Math.max(1,Math.sqrt(2950000/(innerWidth*innerHeight))))
 };
 retry.onclick=()=>location.reload();
@@ -84,7 +69,7 @@ function fail(error){
  retry.hidden=false;console.error(error);
 }
 const script=document.createElement('script');
-script.src='Build/e4234a3f7a5e904511d9c68704a490c2.loader.js';
+script.src='Build/54f03fbc7e28e25e72d3b5e3efc48ec0.loader.js';
 script.onerror=()=>fail('Loader konnte nicht geladen werden');
 script.onload=()=>createUnityInstance(canvas,config,p=>{
  const percent=Math.round(p*100);

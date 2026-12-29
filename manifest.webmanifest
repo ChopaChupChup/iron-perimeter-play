@@ -1,11 +1,11 @@
 {
-  "name": "Workbench Warfare · 1:12",
-  "short_name": "Workbench",
+  "name": "Broodfall",
+  "short_name": "Broodfall",
   "start_url": ".",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#18130e",
-  "theme_color": "#18130e",
+  "background_color": "#080403",
+  "theme_color": "#080403",
   "icons": [
     {
       "src": "icon.svg",
