@@ -56,9 +56,9 @@ window.addEventListener('touchstart',unlockAudio,{passive:true});
 window.addEventListener('touchend',unlockAudio,{passive:true});
 const config={
  autoSyncPersistentDataPath:true,
- dataUrl:'Build/1613fb5c7aced6c5a176ddea9d58b20c.data',
- frameworkUrl:'Build/97a18909dfbdfe11d197b85de96c2c8c.framework.js',
- codeUrl:'Build/9b2502c54c76ef02416a6ec9300376f4.wasm',
+ dataUrl:'Build/6b9ab37468eb6516667f3b9f1896727e.data',
+ frameworkUrl:'Build/bafe537e4547dc36c9338e9a89e7a610.framework.js',
+ codeUrl:'Build/17c9765b68e6936d79b9366502af364f.wasm',
  streamingAssetsUrl:'StreamingAssets',companyName:'ChopaChupChup',
  productName:'BROODFALL',productVersion:'0.0.1',
  devicePixelRatio:isIOS?Math.min(devicePixelRatio||1,1.5):Math.min(devicePixelRatio||1,1.65,Math.max(1,Math.sqrt(2950000/(innerWidth*innerHeight))))
@@ -69,7 +69,7 @@ function fail(error){
  retry.hidden=false;console.error(error);
 }
 const script=document.createElement('script');
-script.src='Build/112e4078b532f1230960f0ba34fc0b2a.loader.js';
+script.src='Build/8c9c91ab14d314372d9565b6660e8a3a.loader.js';
 script.onerror=()=>fail('Loader konnte nicht geladen werden');
 script.onload=()=>createUnityInstance(canvas,config,p=>{
  const percent=Math.round(p*100);
