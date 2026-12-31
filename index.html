@@ -56,20 +56,53 @@ window.addEventListener('touchstart',unlockAudio,{passive:true});
 window.addEventListener('touchend',unlockAudio,{passive:true});
 const config={
  autoSyncPersistentDataPath:true,
- dataUrl:'Build/6b9ab37468eb6516667f3b9f1896727e.data',
- frameworkUrl:'Build/bafe537e4547dc36c9338e9a89e7a610.framework.js',
- codeUrl:'Build/17c9765b68e6936d79b9366502af364f.wasm',
+ dataUrl:'Build/a8653581c847b356905a20f3e29343f8.data',
+ frameworkUrl:'Build/d6cde6afad953ba03bf4c5f4a8dfbed6.framework.js',
+ codeUrl:'Build/af6afc079e252f1514daea36c986c92a.wasm',
  streamingAssetsUrl:'StreamingAssets',companyName:'ChopaChupChup',
  productName:'BROODFALL',productVersion:'0.0.1',
  devicePixelRatio:isIOS?Math.min(devicePixelRatio||1,1.5):Math.min(devicePixelRatio||1,1.65,Math.max(1,Math.sqrt(2950000/(innerWidth*innerHeight))))
 };
+// GitHub erlaubt 100 MB pro Datei: der Build zerlegt die Spieldatei (WebGLBuildPipeline.SplitData), hier wird sie beim Laden wieder ein Strom
+const parts={count:3,size:105862398};
+if(parts){
+ const plainFetch=window.fetch.bind(window),whole=new URL(config.dataUrl,location.href).href;
+ config.cacheControl=url=>new URL(url,location.href).href===whole?'immutable':'no-store';
+ window.fetch=(request,options)=>{
+  const url=new URL(typeof request==='string'?request:request.url,location.href).href;
+  if(url!==whole)return plainFetch(request,options);
+  let next=0,received=0,reader=null;
+  const body=new ReadableStream({
+   async pull(stream){
+    try{
+     for(;;){
+      if(!reader){
+       if(next===parts.count){
+        if(received!==parts.size)throw new Error('Spieldatei unvollständig: '+received+' von '+parts.size);
+        stream.close();return;
+       }
+       const answer=await plainFetch(whole.replace(/\.data$/,'.part'+next+++'.data'));
+       if(!answer.ok)throw new Error('Teil '+next+' fehlt ('+answer.status+')');
+       reader=answer.body.getReader();
+      }
+      const {done,value}=await reader.read();
+      if(done){reader=null;continue;}
+      received+=value.length;stream.enqueue(value);return;
+     }
+    }catch(error){fail(error);stream.error(error);}
+   },
+   cancel(){if(reader)reader.cancel();}
+  });
+  return Promise.resolve(new Response(body,{headers:{'Content-Type':'application/octet-stream','Content-Length':String(parts.size)}}));
+ };
+}
 retry.onclick=()=>location.reload();
 function fail(error){
  statusLine.textContent='LADEN FEHLGESCHLAGEN';
  retry.hidden=false;console.error(error);
 }
 const script=document.createElement('script');
-script.src='Build/8c9c91ab14d314372d9565b6660e8a3a.loader.js';
+script.src='Build/a3107c46133122e13bf2fc8142bd8a9c.loader.js';
 script.onerror=()=>fail('Loader konnte nicht geladen werden');
 script.onload=()=>createUnityInstance(canvas,config,p=>{
  const percent=Math.round(p*100);
