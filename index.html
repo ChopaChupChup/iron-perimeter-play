@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#080403">
+<meta name="theme-color" content="#05080d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Broodfall">
@@ -14,19 +14,19 @@
 <title>BROODFALL</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{position:fixed;inset:0;width:100%;height:100%;margin:0;background:#080403;color:#f4e6d6;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font:600 14px "Segoe UI",Arial,sans-serif}
+html,body{position:fixed;inset:0;width:100%;height:100%;margin:0;background:#05080d;color:#eaf4ff;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font:600 14px "Segoe UI",Arial,sans-serif}
 body{display:grid;place-items:stretch;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 canvas{display:block;width:100%;height:100%;min-width:0;min-height:0;touch-action:none;outline:none}
 main{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
   padding:max(4vh,env(safe-area-inset-top)) 20px max(4vh,env(safe-area-inset-bottom));z-index:20;
-  background:#080403 url(poster.jpg) center/cover no-repeat}
-h1{margin:0;width:min(70vw,520px)}
+  background:#05080d center/cover no-repeat}
+h1{margin:0;align-self:flex-start;width:min(420px,max(33vw,240px))}
 h1 img{display:block;width:100%;height:auto}
-section{width:min(88vw,520px);padding:14px 20px;text-align:center;background:rgba(0,0,0,.66)}
-.meter{position:relative;height:10px;background:#1a0e0a;border:1px solid #7a4630;overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8400f,#ff9a3c);transition:width .18s ease-out}
-.status{color:#ffb27a;font-size:12px;letter-spacing:.18em;margin:11px 0 0;text-transform:uppercase}
-button{margin-top:14px;color:#120805;background:#ff9a3c;border:0;padding:13px 26px;cursor:pointer;font-weight:800;letter-spacing:.06em}
+section{width:min(88vw,520px);text-align:center;text-shadow:0 1px 6px #000}
+.meter{position:relative;height:8px;background:#0b1a2a;border:1px solid #2e5578;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1e6fd0,#5cc8ff);transition:width .18s ease-out}
+.status{color:#9fd2ff;font-size:12px;letter-spacing:.18em;margin:11px 0 0;text-transform:uppercase}
+button{margin-top:14px;color:#04101c;background:#38a8f0;border:0;padding:13px 26px;cursor:pointer;font-weight:800;letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -40,6 +40,8 @@ button{margin-top:14px;color:#120805;background:#ff9a3c;border:0;padding:13px 26
 const canvas=document.querySelector('canvas'),statusLine=document.querySelector('.status'),retry=document.querySelector('section button');
 const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 canvas.oncontextmenu=e=>e.preventDefault();
+// Drei Ladebilder, bei jedem Aufruf eines davon
+document.querySelector('main').style.backgroundImage='url(poster'+['','2','3'][Math.floor(Math.random()*3)]+'.jpg)';
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
 document.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
@@ -56,15 +58,15 @@ window.addEventListener('touchstart',unlockAudio,{passive:true});
 window.addEventListener('touchend',unlockAudio,{passive:true});
 const config={
  autoSyncPersistentDataPath:true,
- dataUrl:'Build/ffea33726b59bf2522d8233e6e3b13a2.data',
+ dataUrl:'Build/c9b9c8523b86eb7eb75da60cfd0dc4af.data',
  frameworkUrl:'Build/85a47d42c46e2930021e1646a05a5c7f.framework.js',
- codeUrl:'Build/bcdc5ba866faf881fd265c5134b26b2e.wasm',
+ codeUrl:'Build/1d710c5d84c5c75e26323752c5b5c0d2.wasm',
  streamingAssetsUrl:'StreamingAssets',companyName:'ChopaChupChup',
  productName:'BROODFALL',productVersion:'0.0.1',
  devicePixelRatio:isIOS?Math.min(devicePixelRatio||1,1.5):Math.min(devicePixelRatio||1,1.65,Math.max(1,Math.sqrt(2950000/(innerWidth*innerHeight))))
 };
 // GitHub erlaubt 100 MB pro Datei: der Build zerlegt die Spieldatei (WebGLBuildPipeline.SplitData), hier wird sie beim Laden wieder ein Strom
-const parts={count:3,size:106239207};
+const parts={count:3,size:106995301};
 if(parts){
  const plainFetch=window.fetch.bind(window),whole=new URL(config.dataUrl,location.href).href;
  config.cacheControl=url=>new URL(url,location.href).href===whole?'immutable':'no-store';
@@ -102,7 +104,7 @@ function fail(error){
  retry.hidden=false;console.error(error);
 }
 const script=document.createElement('script');
-script.src='Build/16845a9d1d026da49b4a4213d3246ea7.loader.js';
+script.src='Build/216d2d4dc0fc46fa1af62edb1e2144c6.loader.js';
 script.onerror=()=>fail('Loader konnte nicht geladen werden');
 script.onload=()=>createUnityInstance(canvas,config,p=>{
  const percent=Math.round(p*100);
