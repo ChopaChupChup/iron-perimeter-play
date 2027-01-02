@@ -58,15 +58,15 @@ window.addEventListener('touchstart',unlockAudio,{passive:true});
 window.addEventListener('touchend',unlockAudio,{passive:true});
 const config={
  autoSyncPersistentDataPath:true,
- dataUrl:'Build/1fdac54f988d6a44656cdb1efdf4d5ef.data',
- frameworkUrl:'Build/1d7649750539929c75d417e8ba2afc35.framework.js',
- codeUrl:'Build/18eab9c3db057434c82dbb6210c74ff5.wasm',
+ dataUrl:'Build/b0cd4b9b121375d5ecbb5f911668627f.data',
+ frameworkUrl:'Build/4daa72102bfc53cd3a50a7d1ba6b9500.framework.js',
+ codeUrl:'Build/52da238937f6f1c0ab23f010714143ae.wasm',
  streamingAssetsUrl:'StreamingAssets',companyName:'ChopaChupChup',
  productName:'BROODFALL',productVersion:'0.0.1',
  devicePixelRatio:isIOS?Math.min(devicePixelRatio||1,1.5):Math.min(devicePixelRatio||1,1.65,Math.max(1,Math.sqrt(2950000/(innerWidth*innerHeight))))
 };
 // GitHub erlaubt 100 MB pro Datei: der Build zerlegt die Spieldatei (WebGLBuildPipeline.SplitData), hier wird sie beim Laden wieder ein Strom
-const parts={count:3,size:137363708};
+const parts={count:4,size:144640610};
 if(parts){
  const plainFetch=window.fetch.bind(window),whole=new URL(config.dataUrl,location.href).href;
  config.cacheControl=url=>new URL(url,location.href).href===whole?'immutable':'no-store';
@@ -104,7 +104,7 @@ function fail(error){
  retry.hidden=false;console.error(error);
 }
 const script=document.createElement('script');
-script.src='Build/ae7845d6ff222432de9f5d23a34b7f11.loader.js';
+script.src='Build/acc41ab88d499a97de7cb781cf005b6d.loader.js';
 script.onerror=()=>fail('Loader konnte nicht geladen werden');
 script.onload=()=>createUnityInstance(canvas,config,p=>{
  const percent=Math.round(p*100);
